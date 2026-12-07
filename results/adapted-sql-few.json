@@ -1,0 +1,224 @@
+{
+ "contract": "sql",
+ "mode": "few",
+ "model": "Qwen/Qwen3-0.6B + C:\\Users\\ASUS11\\Downloads\\ai20k\\K5-L3B-Track3-Day21-DuongThiHuyen-2A202604077-LoRASFT\\adapters\\n21-lora-smoke",
+ "backend": "hf",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 5,
+ "task_ids": [
+  "B-0005",
+  "B-0008",
+  "B-0020",
+  "B-0026",
+  "B-0038"
+ ],
+ "pass1": 0.2667,
+ "pass_k": 0.2,
+ "format": 0.8667,
+ "prompt_tokens_per_call": 471,
+ "tokens_per_solved": 1916,
+ "wall_s": 111.1,
+ "per_task": {
+  "B-0005": 0,
+  "B-0008": 3,
+  "B-0020": 0,
+  "B-0026": 0,
+  "B-0038": 1
+ },
+ "failures": [
+  [
+   "kết quả lệch (5 vs 3 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (30 vs 3 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (1 vs 1 dòng)",
+   3
+  ],
+  [
+   "sai format: cần đúng một khối ```sql```",
+   2
+  ]
+ ],
+ "demo_task_ids": [
+  "B-0235",
+  "B-0254",
+  "B-0433",
+  "B-0303"
+ ],
+ "trials": [
+  {
+   "task_id": "B-0005",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 59,
+   "ok": false,
+   "reason": "kết quả lệch (5 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 62,
+   "ok": false,
+   "reason": "kết quả lệch (5 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 60,
+   "ok": false,
+   "reason": "kết quả lệch (5 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 46,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 50,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 50,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 41,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 41,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 41,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 25,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 25,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 25,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 20,
+   "ok": false,
+   "reason": "sai format: cần đúng một khối ```sql```"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 26,
+   "ok": false,
+   "reason": "sai format: cần đúng một khối ```sql```"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "B-0005",
+   "user": "Những xe lạnh nào đang rảnh ở DN1 với tải trọng từ 2000 kg trở lên?",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (5 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT vehicles.id, vehicles.type, vehicles.capacity_kg, vehicles.status\nFROM vehicles\nJOIN hubs ON vehicles.hub = hubs.code\nWHERE hubs.code = 'DN1' AND vehicles.capacity_kg >= 2000 AND vehicles.status = 'available';\n```"
+  },
+  {
+   "task_id": "B-0008",
+   "user": "Top 3 khách hàng có nhiều lô nhất (tên và số lô).",
+   "verdict": {
+    "ok": true,
+    "reason": "kết quả khớp"
+   },
+   "episode": "```sql\nSELECT customers.name, COUNT(shipments.id) AS shipment_count\nFROM customers\nJOIN shipments ON customers.id = shipments.customer_id\nGROUP BY customers.id\nORDER BY shipment_count DESC\nLIMIT 3;\n```"
+  },
+  {
+   "task_id": "B-0020",
+   "user": "3 khách nào gửi nhiều lô nhất? Cho tên và số lượng, giảm dần.",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (30 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT c.name, COUNT(s.id) AS count\nFROM customers c\nJOIN shipments s ON c.id = s.customer_id\nGROUP BY c.id\nORDER BY count DESC;\n```"
+  }
+ ],
+ "name": "adapted-sql-few",
+ "adapter": "adapters/n21-lora-smoke",
+ "adapter_origin": "student",
+ "evaluation": "live"
+}
