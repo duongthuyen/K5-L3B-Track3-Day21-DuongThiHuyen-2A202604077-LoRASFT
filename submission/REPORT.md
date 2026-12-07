@@ -39,12 +39,23 @@ Bảng đầy đủ:
 
 ## 4 · Export GGUF
 
-Chưa chạy. Hàm `export.fetch_binaries()` trong `labkit/export.py` chỉ hỗ trợ Linux/Colab và macOS (Homebrew), không có Windows prebuilt binaries cho llama.cpp tag b12977. Vì vậy không có `results/export.json`, không có file GGUF, và không có round-trip comparison.
+Chạy: `python steps/4_export.py --adapter adapters/n21-lora-smoke --limit 5`. Đã thêm Windows support vào `labkit/export.py` để tải `llama-b12977-bin-win-cpu-x64.zip`.
+
+Luồng: merge (W + α/r·BA) → GGUF f16 (1198,2 MB) → Q8_0 (639,4 MB) → Q4_K_M (396,7 MB) → llama-server → chạy lại 5 dev task.
+
+| File | Size (MB) | pass^k | pass^1 | format |
+|---|---|---|---|---|
+| adapted HF (trước export) | — | 0.40 | 0.47 | 1.00 |
+| n21-f16.gguf | 1198.2 | 0.40 | 0.53 | 1.00 |
+| n21-Q8_0.gguf | 639.4 | 0.40 | 0.47 | 1.00 |
+| n21-Q4_K_M.gguf | 396.7 | 0.40 | 0.53 | 1.00 |
+
+Chat template lưu trong GGUF: có (`template_in_gguf: true`). Tất cả GGUF chạy trên cùng task IDs với HF. Quantize không làm mất điểm: pass^k giữ nguyên 0.40 qua f16, Q8_0, Q4_K_M.
 
 ## 5 · Giới hạn
 
 - CP2: Chỉ smoke run (32/727 dòng, 4 steps, 14,8 phút CPU). Adapter kém hiệu quả do train quá ít.
 - CP3: Chạy với `--limit 5` (5 task thay vì toàn bộ dev set) và k=3 để giữ thời gian inference hợp lý trên CPU.
-- CP4: Không khả thi trên Windows vì thiếu llama.cpp binaries.
+- CP4: Thêm Windows support cho `fetch_binaries()` để tải llama.cpp CPU build; chạy thành công trên Windows.
 - Transformers 5.20.2 được dùng thay cho phiên bản pin 5.26.0 (chưa có trên package index tại thời điểm chạy).
-- Tất cả run CP3 là live (không dùng adapter recorded của GV).
+- Tất cả run là live (không dùng adapter recorded của GV). File GGUF không commit vì quá lớn (396–1198 MB).

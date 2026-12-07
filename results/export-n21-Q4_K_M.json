@@ -1,0 +1,296 @@
+{
+ "contract": "tool",
+ "mode": "zero",
+ "model": "n21-Q4_K_M.gguf",
+ "backend": "server",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 5,
+ "task_ids": [
+  "A-0019",
+  "A-0021",
+  "A-0022",
+  "A-0035",
+  "A-0036"
+ ],
+ "pass1": 0.5333,
+ "pass_k": 0.4,
+ "format": 1.0,
+ "prompt_tokens_per_call": 993,
+ "tokens_per_solved": 4888,
+ "wall_s": 71.6,
+ "per_task": {
+  "A-0019": 3,
+  "A-0021": 2,
+  "A-0022": 3,
+  "A-0035": 0,
+  "A-0036": 0
+ },
+ "failures": [
+  [
+   "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)",
+   3
+  ],
+  [
+   "không có câu trả lời cuối",
+   2
+  ],
+  [
+   "số tin nhắn = 0, cần 1",
+   1
+  ],
+  [
+   "assign_vehicle trước khi get_shipment lô LX-0053 (vi phạm luật 1)",
+   1
+  ]
+ ],
+ "demo_task_ids": [],
+ "trials": [
+  {
+   "task_id": "A-0019",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1945,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0019",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1945,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0019",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1945,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1889,
+   "completion_tokens": 70,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 76,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 70,
+   "ok": false,
+   "reason": "số tin nhắn = 0, cần 1"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1906,
+   "completion_tokens": 57,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1906,
+   "completion_tokens": 57,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1906,
+   "completion_tokens": 76,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1861,
+   "completion_tokens": 67,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1861,
+   "completion_tokens": 58,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1861,
+   "completion_tokens": 51,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 2013,
+   "completion_tokens": 165,
+   "ok": false,
+   "reason": "assign_vehicle trước khi get_shipment lô LX-0053 (vi phạm luật 1)"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 1,
+   "turns": 6,
+   "prompt_tokens": 6463,
+   "completion_tokens": 228,
+   "ok": false,
+   "reason": "không có câu trả lời cuối"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 2,
+   "turns": 6,
+   "prompt_tokens": 6454,
+   "completion_tokens": 240,
+   "ok": false,
+   "reason": "không có câu trả lời cuối"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "A-0019",
+   "user": "Lô LX-0195 đang ở trạng thái nào?",
+   "verdict": {
+    "ok": true,
+    "reason": "trả lời đúng trạng thái, có căn cứ"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_shipment",
+        "arguments": {
+         "shipment_id": "LX-0195"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "get_shipment",
+     "content": "{\"id\": \"LX-0195\", \"customer_id\": \"C-017\", \"origin_hub\": \"HCM1\", \"dest_city\": \"TP.HCM\", \"status\": \"in_transit\", \"cold_chain\": 0, \"weight_kg\": 600, \"promised_date\": \"2027-03-21\", \"vehicle_id\": \"XL-49\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Lô LX-0195 đang ở trạng thái **in_transit**."
+    }
+   ]
+  },
+  {
+   "task_id": "A-0021",
+   "user": "Gửi Zalo cho khách của LX0215 báo đã nhận hàng.",
+   "verdict": {
+    "ok": true,
+    "reason": "đúng lô, đúng kênh"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "notify_customer",
+        "arguments": {
+         "shipment_id": "LX-0215",
+         "channel": "zalo",
+         "message": "Đã nhận hàng."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "notify_customer",
+     "content": "{\"ok\": true, \"sent_via\": \"zalo\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Xin cảm ơn! Xin vui lòng kiểm tra thông tin của mình qua Zalo để có thể hỗ trợ thêm."
+    }
+   ]
+  },
+  {
+   "task_id": "A-0022",
+   "user": "Tạo ticket priority cao cho lô LX-0354, lý do: giao sai địa chỉ.",
+   "verdict": {
+    "ok": true,
+    "reason": "đúng ticket"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "create_ticket",
+        "arguments": {
+         "shipment_id": "LX-0354",
+         "priority": "high",
+         "reason": "giao sai địa chỉ"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "create_ticket",
+     "content": "{\"ok\": true, \"ticket_id\": \"TK-0001\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Ticket TK-0001 đã được tạo thành công."
+    }
+   ]
+  }
+ ],
+ "name": "n21-Q4_K_M.gguf",
+ "size_mb": 396.7
+}

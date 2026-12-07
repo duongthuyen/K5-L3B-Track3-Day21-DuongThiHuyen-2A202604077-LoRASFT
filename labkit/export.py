@@ -62,24 +62,37 @@ def fetch_converter(dest: Path | None = None) -> Path:
 
 
 def fetch_binaries() -> dict:
-    """Linux/Colab: download the prebuilt CPU build of the pinned tag (no compile)."""
-    if platform.system() != "Linux":
+    """Download prebuilt CPU binaries for the pinned tag (Linux/Colab or Windows)."""
+    system = platform.system()
+    if system not in ("Linux", "Windows"):
         raise RuntimeError("on macOS: `brew install llama.cpp` (ships llama-quantize and llama-server)")
     dest = ROOT / ".llama-bin"
-    if not list(dest.rglob("llama-server")):
+    ext = ".exe" if system == "Windows" else ""
+    if not list(dest.rglob(f"llama-server{ext}")):
         dest.mkdir(exist_ok=True)
-        # GPU box (Colab T4): the CUDA build, so -ngl 99 serves on the GPU; otherwise the CPU build.
-        flavour = "ubuntu-cuda-12.8-x64" if shutil.which("nvidia-smi") else "ubuntu-x64"
-        url = (f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_TAG}/"
-               f"llama-{LLAMA_TAG}-bin-{flavour}.tar.gz")      # release assets are .tar.gz (checked for b12977)
-        tgz = dest / "llama.tar.gz"
-        print(f"downloading {url}")
-        urllib.request.urlretrieve(url, tgz)
-        subprocess.run(["tar", "-xzf", str(tgz), "-C", str(dest)], check=True)
-    exe = {p.name: str(p) for p in dest.rglob("llama-*") if p.is_file()}
-    for p in exe.values():
-        os.chmod(p, 0o755)
-    return {"quantize": exe.get("llama-quantize"), "server": exe.get("llama-server")}
+        if system == "Windows":
+            url = (f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_TAG}/"
+                   f"llama-{LLAMA_TAG}-bin-win-cpu-x64.zip")
+            archive = dest / "llama.zip"
+            print(f"downloading {url}")
+            urllib.request.urlretrieve(url, archive)
+            import zipfile
+            with zipfile.ZipFile(archive, "r") as zf:
+                zf.extractall(dest)
+        else:
+            # GPU box (Colab T4): the CUDA build, so -ngl 99 serves on the GPU; otherwise the CPU build.
+            flavour = "ubuntu-cuda-12.8-x64" if shutil.which("nvidia-smi") else "ubuntu-x64"
+            url = (f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_TAG}/"
+                   f"llama-{LLAMA_TAG}-bin-{flavour}.tar.gz")      # release assets are .tar.gz (checked for b12977)
+            tgz = dest / "llama.tar.gz"
+            print(f"downloading {url}")
+            urllib.request.urlretrieve(url, tgz)
+            subprocess.run(["tar", "-xzf", str(tgz), "-C", str(dest)], check=True)
+    exe = {p.name: str(p) for p in dest.rglob(f"llama-*{ext}") if p.is_file()}
+    if system != "Windows":
+        for p in exe.values():
+            os.chmod(p, 0o755)
+    return {"quantize": exe.get(f"llama-quantize{ext}"), "server": exe.get(f"llama-server{ext}")}
 
 
 def convert(merged_dir: Path, out_gguf: Path, src: Path) -> Path:
