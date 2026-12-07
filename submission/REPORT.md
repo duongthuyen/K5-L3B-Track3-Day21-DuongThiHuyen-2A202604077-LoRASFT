@@ -1,34 +1,31 @@
-# LAB 21 · Báo cáo (1 trang)
+# LAB 21 · Báo cáo
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm cá nhân: Dương Thị Huyền (2A202604077) · Máy: Windows CPU · Adapter: chưa có adapter hoàn tất · Đường: LogiX · Model: Qwen/Qwen3-0.6B
+Repo: K5-L3B-Track3-Day21-DuongThiHuyen-2A202604077-LoRASFT · Link adapter / GGUF: chưa có · Công cụ AI đã dùng: ChatGPT (Codex)
 
-## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+## 1 · Mask audi
+
+Ở task A-0002, decision 3/4, loss chỉ áp dụng lên lệnh `assign_vehicle` cuối cùng và token kết thúc lượt: 37/1.194 token (3,1%). Tool results và lịch sử là context, không mang loss; tool results là observation của môi trường, không phải nội dung model cần học để tự phát sinh. Nếu dùng mode `everything`, toàn bộ 1.194 token sẽ mang loss, gồm cả observation. Prompt inference của quyết định cuối là prefix của training text; trong bốn lượt của trajectory, chỉ lượt cuối đạt kiểm tra prefix.
 
 ## 2 · Train
-Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+Config dự kiến theo lab: LoRA r=16, α=32, all-linear, lr=2e-4, 1 epoch. Smoke run đã bắt đầu bằng CPU với 32/727 dòng sau lọc verdict và khử trùng, 34.252 token, 977 token supervised (2,85%), nhưng phải dừng trước khi hoàn tất do thời gian huấn luyện CPU quá dài. Vì vậy không có adapter, loss cuối, hoặc thời gian train hoàn chỉnh để báo cáo; không dùng smoke run dở dang làm kết quả huấn luyện.
 
-| | prompt | pass^k | tokens / solved |
-|---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+## 3 · Base vs adapted và regression
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Chưa chạy: không có adapter đã train hoặc adapter recorded để so sánh. Do đó chưa có pass^k, token/task, hay regression SQL; không thể kết luận fine-tune thắng prompt tốt nhất của base.
 
-## 4 · Export
-| file | MB | pass^k |
-|---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| Đo lường | Kết quả |
+|---|---|
+| Base, prompt tốt nhất, pass^k | Chưa đo |
+| Adapted, pass^k | Chưa đo |
+| Tokens / task giải được | Chưa đo |
+| Regression SQL, base → adapted | Chưa đo → chưa đo |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+## 4 · Expor
 
-## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Chưa chạy: chưa có adapter hoàn tất để merge và export GGUF. `results/export.json` và link GGUF chưa có.
+
+## 5 · Giới hạn
+
+Chỉ CP1 đã hoàn tất và được lưu trong `results/mask_audit.json`. CP2 dừng giữa smoke run; CP3 và CP4 chưa chạy, nên báo cáo này không đưa ra so sánh hiệu năng. Môi trường hiện tại không có GPU; bộ thư viện pin trong repo cũng không cài trực tiếp được ở đây vì `transformers==5.26.0` chưa có trên package index. Đã dùng Transformers 5.20.2 để thực hiện mask audit; đây là phiên bản tương thích thay thế, không phải phiên bản pin của lab.
